@@ -30,14 +30,18 @@ class PaymentFlowIT {
     @Container
     static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:17-alpine");
     @Container
-    static final RabbitMQContainer RABBIT = new RabbitMQContainer("rabbitmq:4.1-alpine");
+    static final RabbitMQContainer RABBIT = new RabbitMQContainer("rabbitmq:4.1-alpine")
+        .withAdminUser("ledger-test").withAdminPassword("ledger-test");
 
     @DynamicPropertySource
     static void connections(DynamicPropertyRegistry registry) {
         registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);
         registry.add("spring.datasource.username", POSTGRES::getUsername);
         registry.add("spring.datasource.password", POSTGRES::getPassword);
-        registry.add("spring.rabbitmq.addresses", RABBIT::getAmqpUrl);
+        registry.add("spring.rabbitmq.host", RABBIT::getHost);
+        registry.add("spring.rabbitmq.port", RABBIT::getAmqpPort);
+        registry.add("spring.rabbitmq.username", RABBIT::getAdminUsername);
+        registry.add("spring.rabbitmq.password", RABBIT::getAdminPassword);
     }
 
     @Autowired
