@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment Ledger · Settlement console</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/console.js"></script>
+</head>
+<body>
+  <header><b>Payment Ledger</b><span>Settlement console</span></header>
+  <main>
+    <div class="intro"><div><small>PAYMENT OPERATIONS</small><h1>Settlement console</h1><p>Submit simulated payments and observe the resulting ledger entries.</p></div>
+    <button id="new-wallet">New test wallet</button></div>
+    <section class="stats" aria-label="Wallet summary">
+      <div><small>AVAILABLE BALANCE</small><strong id="balance">—</strong></div>
+      <div><small>AWAITING SETTLEMENT</small><strong id="pending">—</strong></div>
+      <div><small>DEBITS RECORDED</small><strong id="debits">—</strong></div>
+    </section>
+    <div class="columns">
+      <section class="panel"><h2>Payment request</h2>
+        <form id="payment">
+          <label>Amount in BRL <input id="amount" type="number" min="0.01" max="1000000" step="0.01" value="80.00" required></label>
+          <label>Idempotency key <input id="key" pattern="[a-zA-Z0-9._\-]{1,100}" required></label>
+          <button class="primary">Submit payment</button>
+        </form>
+        <button id="race">Run two competing BRL 80 payments</button>
+        <p id="notice" role="status"></p>
+      </section>
+      <section class="panel"><h2>Payment requests</h2><div id="payments" class="feed"></div></section>
+      <section class="panel"><h2>Ledger entries</h2><div id="entries" class="feed"></div></section>
+      <section class="panel"><h2>Delivery history</h2><div id="deliveries" class="feed"></div></section>
+    </div>
+  </main>
+</body>
+</html>

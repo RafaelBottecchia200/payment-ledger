@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: payment-ledger
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ledger
+    username: ledger
+    password: ledger
+  sql:
+    init:
+      mode: always
+  rabbitmq:
+    username: ledger
+    password: ledger
+    connection-timeout: 2s
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        prefetch: 4
+        concurrency: 2
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 5
+          initial-interval: 500ms
+          multiplier: 2
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  health:
+    rabbit:
+      enabled: false
+logging:
+  structured:
+    format:
+      console: ecs
